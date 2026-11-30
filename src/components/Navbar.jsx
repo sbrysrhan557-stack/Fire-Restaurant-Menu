@@ -12,7 +12,7 @@ export default function Navbar({ isDark, toggleTheme }) {
             alt={restaurantInfo.name}
             className="w-10 h-10 rounded-full object-contain border border-primary/50 bg-dark-bg p-0.5"
           />
-          <div className="text-xl sm:text-2xl font-black tracking-wide">
+          <div className="text-lg sm:text-2xl font-black tracking-wide">
             <span className="text-dark-bg dark:text-white">FIRE </span>
             <span className="text-primary">RESTAURANT</span>
           </div>
