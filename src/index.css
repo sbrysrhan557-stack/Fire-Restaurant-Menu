@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Cairo", sans-serif;
+
+  /* ألوان هوية FIRE RESTAURANT الأساسية */
+  --color-primary: #F97316;
+  --color-primary-hover: #EA580C;
+  --color-primary-border: #9A3412;
+
+  /* ألوان الوضع الليلي الناري */
+  --color-dark-bg: #120E0C;
+  --color-dark-card: #1E1714;
+  --color-dark-header: #261B15;
+
+  /* ألوان الوضع الصباحي */
+  --color-light-bg: #FFF8F2;
+  --color-light-card: #FFFFFF;
+  --color-light-header: #FFEDD5;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fireFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fireSplashOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+  }
+}
+
+@keyframes fireLogoPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 24px 6px rgba(249, 115, 22, 0.22);
+    transform: scale(1.03);
+  }
+}
+
+@keyframes drawerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fire-up {
+  animation: fireFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fire-splash-out {
+  animation: fireSplashOut 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fire-pulse {
+  animation: fireLogoPulse 2.4s ease-in-out infinite;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fire-up,
+  .animate-fire-splash-out,
+  .animate-fire-pulse,
+  .animate-drawer-in {
+    animation: none !important;
+  }
+}
