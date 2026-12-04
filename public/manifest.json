@@ -4,8 +4,8 @@
   "description": "سوري • كريب • بيتزا • برجر • مكرونات • ريزو • وجبات وفرايد تشيكن",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#120E0C",
-  "theme_color": "#F97316",
+  "background_color": "#160709",
+  "theme_color": "#7A181E",
   "dir": "rtl",
   "lang": "ar",
   "icons": [

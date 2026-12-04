@@ -43,14 +43,14 @@ export default function App() {
   }, [isDark]);
 
   const handleSelectCategory = (catId) => {
-    if (catId !== "all" && activeCategory === "all" && !searchQuery.trim()) {
-      const el = document.getElementById(catId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        return;
-      }
-    }
     setActiveCategory(catId);
+    setSearchQuery("");
+
+    const menuTop = document.getElementById("menu-start");
+    if (menuTop) {
+      const y = menuTop.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
   };
 
   const filteredCategories = useMemo(() => {
@@ -71,11 +71,15 @@ export default function App() {
   }, [activeCategory, searchQuery]);
 
   const handleAddToCart = (newEntry) => {
+    const spiceLevel = newEntry.spiceLevel || "عادي";
+    const entryWithSpice = { ...newEntry, spiceLevel };
+
     setCart((prev) => {
       const existingIndex = prev.findIndex(
         (item) =>
-          item.itemId === newEntry.itemId &&
-          item.priceLabel === newEntry.priceLabel
+          item.itemId === entryWithSpice.itemId &&
+          item.priceLabel === entryWithSpice.priceLabel &&
+          item.spiceLevel === entryWithSpice.spiceLevel
       );
       if (existingIndex > -1) {
         const updated = [...prev];
@@ -85,28 +89,35 @@ export default function App() {
         };
         return updated;
       }
-      return [...prev, { ...newEntry, qty: 1 }];
+      return [...prev, { ...entryWithSpice, qty: 1 }];
     });
   };
 
-  const handleUpdateQty = (itemId, priceLabel, nextQty) => {
+  const handleUpdateQty = (itemId, priceLabel, spiceLevel, nextQty) => {
     if (nextQty <= 0) {
-      handleRemoveItem(itemId, priceLabel);
+      handleRemoveItem(itemId, priceLabel, spiceLevel);
       return;
     }
     setCart((prev) =>
       prev.map((item) =>
-        item.itemId === itemId && item.priceLabel === priceLabel
+        item.itemId === itemId &&
+        item.priceLabel === priceLabel &&
+        item.spiceLevel === spiceLevel
           ? { ...item, qty: nextQty }
           : item
       )
     );
   };
 
-  const handleRemoveItem = (itemId, priceLabel) => {
+  const handleRemoveItem = (itemId, priceLabel, spiceLevel) => {
     setCart((prev) =>
       prev.filter(
-        (item) => !(item.itemId === itemId && item.priceLabel === priceLabel)
+        (item) =>
+          !(
+            item.itemId === itemId &&
+            item.priceLabel === priceLabel &&
+            item.spiceLevel === spiceLevel
+          )
       )
     );
   };

@@ -9,8 +9,8 @@ export default function CategoryTabs({
 }) {
   return (
     <>
-      {/* وضع الموبايل والتابلت */}
-      <div className="lg:hidden sticky top-16 z-30 bg-light-bg/95 dark:bg-dark-bg/95 backdrop-blur-md border-b border-primary/20 shadow-sm">
+      {/* وضع الموبايل والتابلت: في مكانه الطبيعي ويثبت تحت الناف بار عند السكرول */}
+      <div className="lg:hidden sticky top-16 z-30 bg-light-bg/95 dark:bg-dark-bg/95 backdrop-blur-md border-b border-primary/20 shadow-sm transition-colors duration-200">
         <div className="px-4 pt-3 pb-2.5 space-y-2.5">
           <div className="relative">
             <FiSearch className="absolute right-3.5 top-1/2 -translate-y-1/2 text-primary text-base" />

@@ -3,33 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Cairo", sans-serif;
-
-  /* ألوان هوية FIRE RESTAURANT الأساسية */
-  --color-primary: #F97316;
-  --color-primary-hover: #EA580C;
-  --color-primary-border: #9A3412;
-
-  /* ألوان الوضع الليلي الناري */
-  --color-dark-bg: #120E0C;
-  --color-dark-card: #1E1714;
-  --color-dark-header: #261B15;
-
-  /* ألوان الوضع الصباحي */
-  --color-light-bg: #FFF8F2;
+  --color-primary: #E04F33;
+  --color-primary-hover: #B8351E;
+  --color-primary-border: #C97A63;
+  --color-dark-bg: #160709;
+  --color-dark-header: #260B0E;
+  --color-dark-card: #361015;
+  --color-light-bg: #FBF4EB;
+  --color-light-header: #F3E5D5;
   --color-light-card: #FFFFFF;
-  --color-light-header: #FFEDD5;
 }
 
 @layer base {
   body {
-    font-family: var(--font-sans);
+    font-family: "Cairo", "Tajawal", system-ui, sans-serif;
   }
 }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -60,11 +54,11 @@
 
 @keyframes fireLogoPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45);
+    box-shadow: 0 0 0 0 rgba(224, 79, 51, 0.45);
     transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 24px 6px rgba(249, 115, 22, 0.22);
+    box-shadow: 0 0 24px 6px rgba(224, 79, 51, 0.24);
     transform: scale(1.03);
   }
 }

@@ -42,10 +42,12 @@ export default function OrderDrawer({
         item.priceLabel && item.priceLabel !== item.categoryTitle
           ? ` (${item.priceLabel})`
           : "";
+      const spiceText = item.spiceLevel || "عادي";
 
       return [
         `${i + 1}. *الصنف:* ${item.name}${sizeText}`,
         `   • *الفئة:* ${item.categoryTitle}`,
+        `   • *النوع:* ${spiceText === "سبايسي" ? "سبايسي 🌶️" : "عادي"}`,
         `   • *الكمية:* ${item.qty}`,
         `   • *السعر:* ${item.price} ج (الإجمالي: ${itemSubtotal} ج)`,
       ].join("\n");
@@ -116,59 +118,74 @@ export default function OrderDrawer({
               </p>
             </div>
           ) : (
-            cart.map((item) => (
-              <div
-                key={`${item.itemId}-${item.priceLabel}`}
-                className="bg-light-bg dark:bg-dark-bg border border-primary/20 rounded-xl p-3.5 flex items-center justify-between gap-3"
-              >
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-bold text-sm text-dark-bg dark:text-white truncate">
-                    {item.name}
-                  </h3>
-                  <p className="text-xs text-primary font-semibold mt-0.5">
-                    الفئة: {item.categoryTitle}
-                    {item.priceLabel !== item.categoryTitle
-                      ? ` (${item.priceLabel})`
-                      : ""}{" "}
-                    • السعر: {item.price} ج
-                  </p>
-                </div>
+            cart.map((item) => {
+              const spice = item.spiceLevel || "عادي";
+              return (
+                <div
+                  key={`${item.itemId}-${item.priceLabel}-${spice}`}
+                  className="bg-light-bg dark:bg-dark-bg border border-primary/20 rounded-xl p-3.5 flex items-center justify-between gap-3"
+                >
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-bold text-sm text-dark-bg dark:text-white truncate">
+                      {item.name}
+                    </h3>
+                    <p className="text-xs text-primary font-semibold mt-0.5">
+                      الفئة: {item.categoryTitle}
+                      {item.priceLabel !== item.categoryTitle
+                        ? ` (${item.priceLabel})`
+                        : ""}{" "}
+                      • {spice} • السعر: {item.price} ج
+                    </p>
+                  </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onUpdateQty(item.itemId, item.priceLabel, item.qty + 1)
-                    }
-                    aria-label="زيادة الكمية"
-                    className="w-7 h-7 rounded-lg bg-primary text-dark-bg flex items-center justify-center text-xs font-bold cursor-pointer"
-                  >
-                    <FaPlus />
-                  </button>
-                  <span className="w-6 text-center text-sm font-black">
-                    {item.qty}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onUpdateQty(item.itemId, item.priceLabel, item.qty - 1)
-                    }
-                    aria-label="تقليل الكمية"
-                    className="w-7 h-7 rounded-lg bg-light-card dark:bg-dark-card border border-primary/30 flex items-center justify-center text-xs cursor-pointer"
-                  >
-                    <FaMinus />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onRemoveItem(item.itemId, item.priceLabel)}
-                    aria-label="حذف الصنف"
-                    className="w-7 h-7 rounded-lg text-red-500 hover:bg-red-500/10 flex items-center justify-center text-xs mr-1 cursor-pointer"
-                  >
-                    <FaTrash />
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateQty(
+                          item.itemId,
+                          item.priceLabel,
+                          spice,
+                          item.qty + 1
+                        )
+                      }
+                      aria-label="زيادة الكمية"
+                      className="w-7 h-7 rounded-lg bg-primary text-dark-bg flex items-center justify-center text-xs font-bold cursor-pointer"
+                    >
+                      <FaPlus />
+                    </button>
+                    <span className="w-6 text-center text-sm font-black">
+                      {item.qty}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onUpdateQty(
+                          item.itemId,
+                          item.priceLabel,
+                          spice,
+                          item.qty - 1
+                        )
+                      }
+                      aria-label="تقليل الكمية"
+                      className="w-7 h-7 rounded-lg bg-light-card dark:bg-dark-card border border-primary/30 flex items-center justify-center text-xs cursor-pointer"
+                    >
+                      <FaMinus />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onRemoveItem(item.itemId, item.priceLabel, spice)
+                      }
+                      aria-label="حذف الصنف"
+                      className="w-7 h-7 rounded-lg text-red-500 hover:bg-red-500/10 flex items-center justify-center text-xs mr-1 cursor-pointer"
+                    >
+                      <FaTrash />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 
